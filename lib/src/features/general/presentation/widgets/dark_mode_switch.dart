@@ -8,39 +8,43 @@ class DarkModeSwitch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SelectionContainer.disabled(
-      child: AnimatedToggleSwitch<bool>.dual(
-        current: _getDarkMode(ref),
-        onChanged: (_) => ref.read(darkModeProvider.notifier).updateTheme(),
-        first: false,
-        second: true,
-        spacing: 8,
-        height: 36,
-        indicatorSize: const Size.square(32),
-        animationCurve: Curves.decelerate,
-        style: ToggleStyle(
-          backgroundColor: Theme.of(context).colorScheme.primary,
-          borderColor: Colors.transparent,
+    return Semantics(
+      button: true,
+      label: 'Toggle dark mode',
+      child: SelectionContainer.disabled(
+        child: AnimatedToggleSwitch<bool>.dual(
+          current: _getDarkMode(ref),
+          onChanged: (_) => ref.read(darkModeProvider.notifier).updateTheme(),
+          first: false,
+          second: true,
+          spacing: 8,
+          height: 36,
+          indicatorSize: const Size.square(32),
+          animationCurve: Curves.decelerate,
+          style: ToggleStyle(
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            borderColor: Colors.transparent,
+          ),
+          styleBuilder: (_) => ToggleStyle(
+            indicatorColor: _getDarkMode(ref)
+                ? Theme.of(context).colorScheme.onPrimary
+                : Theme.of(context).switchTheme.thumbColor?.resolve({}),
+          ),
+          iconBuilder: (darkMode) {
+            return _buildSwitchIcon(
+              ref: ref,
+              context: context,
+              darkMode: darkMode,
+            );
+          },
+          textBuilder: (darkMode) {
+            return _buildSwitchIcon(
+              ref: ref,
+              context: context,
+              darkMode: !darkMode,
+            );
+          },
         ),
-        styleBuilder: (_) => ToggleStyle(
-          indicatorColor: _getDarkMode(ref)
-              ? Theme.of(context).colorScheme.onPrimary
-              : Theme.of(context).switchTheme.thumbColor?.resolve({}),
-        ),
-        iconBuilder: (darkMode) {
-          return _buildSwitchIcon(
-            ref: ref,
-            context: context,
-            darkMode: darkMode,
-          );
-        },
-        textBuilder: (darkMode) {
-          return _buildSwitchIcon(
-            ref: ref,
-            context: context,
-            darkMode: !darkMode,
-          );
-        },
       ),
     );
   }

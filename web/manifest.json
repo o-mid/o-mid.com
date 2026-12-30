@@ -1,12 +1,12 @@
 {
-    "name": "portfolio",
-    "short_name": "portfolio",
+    "name": "Omid Mirzaei",
+    "short_name": "Omid Mirzaei",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0C0F16",
+    "theme_color": "#0C0F16",
+    "description": "I build AI agents and wallet products where people approve what happens before it happens. Based in Athens, open to remote.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

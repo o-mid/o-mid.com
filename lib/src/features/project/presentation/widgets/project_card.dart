@@ -62,12 +62,15 @@ class _ProjectCardState extends ConsumerState<ProjectCard> {
   }
 
   Widget _buildResponsiveProjectCardContent(BuildContext context) {
+    final hasScreenshot = widget.project.screenshotPath != null;
     if (!Responsive.isTablet(context)) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ProjectImage(project: widget.project, isHovered: _isHovered),
-          gapH8,
+          if (hasScreenshot) ...[
+            ProjectImage(project: widget.project, isHovered: _isHovered),
+            gapH8,
+          ],
           ProjectDescription(project: widget.project),
         ],
       );
@@ -75,11 +78,13 @@ class _ProjectCardState extends ConsumerState<ProjectCard> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          flex: 7,
-          child: ProjectImage(project: widget.project, isHovered: _isHovered),
-        ),
-        gapW12,
+        if (hasScreenshot) ...[
+          Expanded(
+            flex: 7,
+            child: ProjectImage(project: widget.project, isHovered: _isHovered),
+          ),
+          gapW12,
+        ],
         Expanded(
           flex: 10,
           child: ProjectDescription(project: widget.project),

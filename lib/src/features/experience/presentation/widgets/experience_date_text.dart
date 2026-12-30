@@ -22,12 +22,15 @@ class ExperienceDateText extends ConsumerWidget {
     String? endDate;
     if (experience.isPresent == true) {
       endDate = tr(LocaleKeys.present);
-    } else {
+    } else if (endYear != null) {
       endDate = endMonth.isEmpty ? endYear : "$endMonth $endYear";
     }
-    if (startDate == null || endDate == null) return const Text("");
+    if (startDate == null) return const Text("");
+    final label = endDate == null
+        ? startDate.capitalize()
+        : "${startDate.capitalize()} - ${endDate.capitalize()}";
     return Text(
-      "${startDate.capitalize()} - ${endDate.capitalize()}",
+      label,
       style: Theme.of(context).textTheme.bodyMedium,
     );
   }

@@ -1,7 +1,7 @@
 {
   "name": "Omid Mirzaei",
-  "description": "Senior Full-Stack Engineer",
-  "subDescription": "Flutter · Crypto · Web3 · Fintech",
+  "description": "I build AI agents and wallet products where people approve what happens before it happens.",
+  "subDescription": "Athens · Open to remote",
   "contacts": [
     {
       "tooltip": "GitHub",
@@ -39,17 +39,17 @@
   "resumes": [
     {
       "languageCode": "en",
-      "url": "https://o-mid.com/resume/Omid_Mirzaei_CV.pdf"
+      "url": "resume/Omid_Mirzaei_CV.pdf"
     }
   ],
-  "aboutDescription": "Senior Full-Stack Engineer with a mobile-first background and deep expertise in Flutter and Dart — 7+ years across mobile apps, backend services, APIs and production fintech systems.\nMost recently at Block Labs, I work on Best Wallet, a multi-chain non-custodial crypto wallet with 100K+ active users: Flutter features across wallet, transactions, swaps and staking; Fireblocks MPC custody; Wirex card payments; backend contributions; and production debugging.\nBefore that, I spent four years shipping blockchain products at CoDeTech: CorePass (decentralised identity), XCB HODLER (official Core Blockchain wallet), and WebRTC-based communications.\nI use AI-assisted engineering workflows for architecture, implementation, testing and documentation — with careful validation for correctness and security. Fluent in English and Persian.\nOpen to senior full-stack, mobile-led and product-engineering roles in crypto, Web3, fintech and AI-enabled products. Based in Dubai, open to remote.",
+  "aboutDescription": "I build AI agents and wallet products where people approve what happens before it happens.\nBased in Athens. Open to remote.\nI previously worked at BlockLabs on Best Wallet, a multi-chain non-custodial crypto wallet. That role has ended.\nPublic work: SignSight, a React Native sample that shows a signing request before Reject or Dry-run; Guardrail Agent, where a person approves each planned step before a dry-run; MCP Connector Kit; go-sse-relay; and Contract Ops. Source is on GitHub at github.com/o-mid.\nEarlier work includes CorePass, XCB HODLER, and the dart_rust_encrypt package.",
   "experiences": [
     {
       "role": "Senior Software Engineer",
-      "company": "Block Labs",
-      "description": "Mobile full-stack engineer on Best Wallet. Flutter features across wallet management, authentication, transactions, buy/send/receive, swap, staking and presale; Fireblocks MPC and Wirex payment flows; REST/SSE integrations; backend contributions and production support for a multi-chain non-custodial wallet with 100K+ active users.",
+      "company": "BlockLabs",
+      "description": "Worked on Best Wallet, a multi-chain non-custodial crypto wallet. Flutter features across wallet management, authentication, transactions, buy/send/receive, swap, staking and presale; Fireblocks MPC and Wirex payment flows; REST/SSE integrations; backend contributions and production support. This role has ended.",
       "url": "https://bestwallet.com",
-      "isPresent": true,
+      "isPresent": false,
       "startYear": 2024,
       "startMonth": 12,
       "technologies": [
@@ -166,8 +166,135 @@
   "present": "Present",
   "projects": [
     {
+      "name": "SignSight",
+      "description": "React Native wallet sample. A dApp pairs over WalletConnect. The review sheet shows the request before Reject or Dry-run. It decodes selected Ethereum signing methods. Unknown methods and calldata that cannot be decoded are labeled Could not decode. Dry-run never broadcasts.",
+      "url": "https://github.com/o-mid/SignSight",
+      "icon": {
+        "codePoint": "0xefb7",
+        "fontFamily": "FontAwesome",
+        "color": "0xffffffff"
+      },
+      "technologies": [
+        {
+          "name": "React Native"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/o-mid/SignSight",
+          "display": "GitHub"
+        }
+      ]
+    },
+    {
+      "name": "Guardrail Agent",
+      "description": "Type an intent. The planner answers with JSON, never calldata. Go policy runs schema plus allowlists on that JSON. A person still has to approve each step before the API dry-runs. The only RPCs this repo talks to are local Anvil and solana-test-validator.",
+      "url": "https://github.com/o-mid/guardrail-agent",
+      "icon": {
+        "codePoint": "0xefb7",
+        "fontFamily": "FontAwesome",
+        "color": "0xffffffff"
+      },
+      "technologies": [
+        {
+          "name": "Next.js"
+        },
+        {
+          "name": "Go"
+        },
+        {
+          "name": "Express"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/o-mid/guardrail-agent",
+          "display": "GitHub"
+        },
+        {
+          "url": "https://guardrail-agent-six.vercel.app",
+          "display": "Hosted demo"
+        }
+      ]
+    },
+    {
+      "name": "MCP Connector Kit",
+      "description": "TypeScript monorepo for running Model Context Protocol tools against third-party HTTP APIs. One gateway loads source packages, validates tool input and upstream JSON with Zod, and applies host allowlists, rate limits, retries, caching, and structured errors.",
+      "url": "https://github.com/o-mid/mcp-connector-kit",
+      "icon": {
+        "codePoint": "0xefb7",
+        "fontFamily": "FontAwesome",
+        "color": "0xffffffff"
+      },
+      "technologies": [
+        {
+          "name": "TypeScript",
+          "icon": {
+            "assetName": "assets/icons/software-development/typescript.svg"
+          }
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/o-mid/mcp-connector-kit",
+          "display": "GitHub"
+        }
+      ]
+    },
+    {
+      "name": "go-sse-relay",
+      "description": "Accepts one JSON event on POST /v1/hooks/{channel} and fans it out to every client listening on GET /v1/stream with Server-Sent Events. A short in-memory replay buffer covers reconnects. Optional HMAC locks ingest. Optional signed tokens lock subscribe. Optional Redis or NATS copies live events to other processes.",
+      "url": "https://github.com/o-mid/go-sse-relay",
+      "icon": {
+        "codePoint": "0xefb7",
+        "fontFamily": "FontAwesome",
+        "color": "0xffffffff"
+      },
+      "technologies": [
+        {
+          "name": "Go"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/o-mid/go-sse-relay",
+          "display": "GitHub"
+        }
+      ]
+    },
+    {
+      "name": "Contract Ops",
+      "description": "Integrations control plane. It stores workspace connections to business tools and AI providers, seals vendor credentials, queues sync jobs, and shows the resulting activity and cost rows in a console. The web app is Next.js and TypeScript. The API, worker, and migrations are Go. Postgres holds the data.",
+      "url": "https://github.com/o-mid/contract-ops",
+      "icon": {
+        "codePoint": "0xefb7",
+        "fontFamily": "FontAwesome",
+        "color": "0xffffffff"
+      },
+      "technologies": [
+        {
+          "name": "Next.js"
+        },
+        {
+          "name": "TypeScript",
+          "icon": {
+            "assetName": "assets/icons/software-development/typescript.svg"
+          }
+        },
+        {
+          "name": "Go"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/o-mid/contract-ops",
+          "display": "GitHub"
+        }
+      ]
+    },
+    {
       "name": "Best Wallet",
-      "description": "Multi-chain non-custodial crypto wallet with 100K+ active users. Flutter features across transactions, swaps and staking; Fireblocks MPC custody; Wirex payments and 3DS auth flows.",
+      "description": "Multi-chain non-custodial crypto wallet. Flutter features across transactions, swaps and staking; Fireblocks MPC custody; Wirex payments and 3DS auth flows.",
       "url": "https://bestwallet.com",
       "icon": {
         "codePoint": "0xefb7",
@@ -308,8 +435,8 @@
   ],
   "bottomBanner": {
     "message": "Built by Omid Mirzaei —",
-    "displayLink": "o-mid.com",
-    "linkUrl": "https://o-mid.com"
+    "displayLink": "GitHub",
+    "linkUrl": "https://github.com/o-mid/o-mid.com"
   },
   "portfolio": "Portfolio",
   "homeSectionTitle": "Home",

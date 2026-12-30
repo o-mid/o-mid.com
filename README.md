@@ -1,22 +1,20 @@
-# Flutter Web portfolio (archive)
+# Omid Mirzaei
 
-Flutter Web portfolio for **Omid Mirzaei**, Senior Full-Stack Engineer (Flutter · Crypto · Web3 · Fintech).
+I build AI agents and wallet products where people approve what happens before it happens.
 
-**Live (Flutter archive):** [https://o-mid.github.io/o-mid.com/](https://o-mid.github.io/o-mid.com/)
+Personal site for Omid Mirzaei. Based in Athens, open to remote.
 
-> The current main site at [https://o-mid.com](https://o-mid.com) is a Next.js portfolio ([o-mid/website](https://github.com/o-mid/website)).  
-> **This repository** is the Flutter Web version, kept public so you can clone it, study the structure, or reuse the approach.
+**Live:** [https://o-mid.github.io/o-mid.com/](https://o-mid.github.io/o-mid.com/)
 
-## Why Flutter Web
+The custom domain [https://o-mid.com](https://o-mid.com) currently serves a separate site. This repository is the Flutter Web source for the GitHub Pages build.
 
-This project uses **Flutter Web** so the portfolio is built with the same stack as the mobile products in the CV: Dart, Flutter widgets, Riverpod, and a single codebase that compiles to a static web app.
+## Public work
 
-You get:
-
-- Responsive layout (mobile / tablet / desktop)
-- Section-based portfolio (about, experience, projects, contact)
-- Asset-driven content (translations + project images)
-- A production `build/web` output you can host as static files
+- [SignSight](https://github.com/o-mid/SignSight) — React Native wallet sample. A dApp pairs over WalletConnect. The review sheet shows the request before Reject or Dry-run.
+- [Guardrail Agent](https://github.com/o-mid/guardrail-agent) — Type an intent. Go policy checks the plan. A person approves each step before a dry-run.
+- [MCP Connector Kit](https://github.com/o-mid/mcp-connector-kit) — TypeScript gateway for Model Context Protocol tools against third-party HTTP APIs.
+- [go-sse-relay](https://github.com/o-mid/go-sse-relay) — Accepts one JSON event and fans it out over Server-Sent Events.
+- [Contract Ops](https://github.com/o-mid/contract-ops) — Integrations control plane with a Next.js console, Go API and worker, and Postgres.
 
 ## Stack
 
@@ -27,7 +25,7 @@ You get:
 | State | Riverpod |
 | i18n | easy_localization |
 | Platforms | Web (primary), plus Android / iOS / desktop folders from Flutter |
-| Deploy | Static `build/web` on **GitHub Pages** (`gh-pages` branch) |
+| Hosting | Static `build/web` on GitHub Pages (`gh-pages` branch) |
 
 ## Requirements
 
@@ -43,7 +41,8 @@ cd o-mid.com
 fvm use 3.38.6
 fvm flutter pub get
 
-# regenerate localisation keys if you edit translation JSON
+# generated files are gitignored; run this after clone
+dart run build_runner build -d
 make localization
 
 fvm flutter run -d chrome
@@ -53,6 +52,7 @@ Without FVM (if you already have Flutter 3.38.6):
 
 ```bash
 flutter pub get
+dart run build_runner build -d
 make localization
 flutter run -d chrome
 ```
@@ -63,43 +63,34 @@ flutter run -d chrome
 fvm flutter build web --release --base-href /o-mid.com/ --no-wasm-dry-run --no-tree-shake-icons
 ```
 
-For a root-hosted deploy (custom domain), use `--base-href /` instead.
+For a root-hosted deploy, use `--base-href /` instead.
 
 Output directory: **`build/web`**
 
-This repo deploys that folder to GitHub Pages via `.github/workflows/deploy.yaml`. Live site: [https://o-mid.github.io/o-mid.com/](https://o-mid.github.io/o-mid.com/).
+Pushes to `main` run `.github/workflows/deploy.yaml` and publish GitHub Pages.
 
-## Customise content
-
-Personal details, experience, and projects live mainly under:
+## Content
 
 - `assets/translations/en.json`
-- `assets/images/` (including project covers)
-- `resume/` for the CV PDF
+- `assets/images/projects/`
+- `resume/Omid_Mirzaei_CV.pdf` and `web/resume/Omid_Mirzaei_CV.pdf`
 
-Update those, rebuild, and push to `main` (Actions publishes Pages).
-
-## Useful make / flutter commands
+## Commands
 
 | Command | Purpose |
 | ------- | ------- |
-| `fvm flutter pub get` | Install packages |
-| `make localization` | Codegen for easy_localization |
-| `fvm flutter run -d chrome` | Local web run |
-| `fvm flutter build web --release --base-href /o-mid.com/` | Production static build for GitHub Pages |
-| `fvm flutter analyze` | Static analysis |
-
-## Related
-
-- Current site (Next.js): [o-mid/website](https://github.com/o-mid/website) → [https://o-mid.com](https://o-mid.com)
-- This Flutter archive live: [https://o-mid.github.io/o-mid.com/](https://o-mid.github.io/o-mid.com/)
+| `flutter pub get` | Install packages |
+| `dart run build_runner build -d` | Generate Riverpod, Freezed, and JSON code |
+| `make localization` | Generate easy_localization keys |
+| `flutter run -d chrome` | Local web run |
+| `flutter build web --release --base-href /o-mid.com/` | Production static build for GitHub Pages |
+| `flutter analyze` | Static analysis |
+| `flutter test` | Unit tests |
 
 ## Author
 
-Omid Mirzaei · Dubai · [omidomirzaei@gmail.com](mailto:omidomirzaei@gmail.com)
+Omid Mirzaei · Athens · [omidomirzaei@gmail.com](mailto:omidomirzaei@gmail.com)
 
 ## License
 
 See [LICENSE.md](LICENSE.md).
-
-This repo is public. Clone it and use Flutter Web for your own portfolio if you want the same approach.
