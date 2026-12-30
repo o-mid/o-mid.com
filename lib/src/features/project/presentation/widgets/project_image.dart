@@ -21,11 +21,10 @@ class ProjectImage extends ConsumerWidget {
     return Stack(
       children: [
         Container(
+          width: double.infinity,
           constraints: const BoxConstraints(
-            minHeight: 200,
-            minWidth: 520,
-            maxHeight: 400,
-            maxWidth: 600,
+            minHeight: 160,
+            maxHeight: 280,
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
@@ -57,9 +56,9 @@ class ProjectImage extends ConsumerWidget {
                   curve: Curves.decelerate,
                   transform: isHovered
                       ? (Matrix4.identity()
-                        ..translate(0.5 * width, 0.5 * width)
-                        ..scale(1.2)
-                        ..translate(0.5 * -width, 0.5 * -width))
+                        ..translateByDouble(0.5 * width, 0.5 * width, 0, 1)
+                        ..scaleByDouble(1.2, 1.2, 1.2, 1)
+                        ..translateByDouble(0.5 * -width, 0.5 * -width, 0, 1))
                       : Matrix4.identity(),
                   child: _buildScreenshotImage(context),
                 );

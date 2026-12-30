@@ -28,6 +28,7 @@ class EndDrawer extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.only(top: 8),
               child: IconButton(
+                tooltip: 'Close menu',
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close),
               ),

@@ -7,7 +7,9 @@ class LaunchUrlHelper {
 
   static Future<void> launchURL(String url) async {
     try {
-      await launchUrl(Uri.parse(url));
+      final uri = Uri.parse(url);
+      final resolved = uri.hasScheme ? uri : Uri.base.resolve(url);
+      await launchUrl(resolved);
     } catch (e) {
       throw '${tr(LocaleKeys.openUrlError)} $url';
     }
